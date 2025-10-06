@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Professional Web Development Roadmap</title>
+<style>
+  :root{
+    --bg-1:#fbfdff; --bg-2:#eef6ff; --panel:#ffffff;
+    --rail-start:#7c83ff; --rail-end:#4cc7d9;
+    --muted:#5b6770; --shadow:0 8px 24px rgba(16,24,40,0.08);
+    --pill-radius:28px; --accent-text:#0f1724; --gap:56px;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  }
+  html,body{margin:0;height:100%;background:linear-gradient(180deg,var(--bg-1),var(--bg-2));color:var(--accent-text);}
+  .container{max-width:960px;margin:28px auto;padding:28px;}
+  header{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+  .brand{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--rail-start),var(--rail-end));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:0 12px 30px rgba(76,199,217,0.12);}
+  h1{margin:0;font-size:20px}
+  p.lead{margin:6px 0 0;color:var(--muted);font-size:16px}
+
+  .timeline{display:flex;flex-direction:column-reverse;gap:var(--gap);position:relative;padding:28px 12px;}
+  .rail{position:absolute;left:50%;transform:translateX(-50%);width:6px;top:0;bottom:0;border-radius:6px;background:linear-gradient(180deg,rgba(124,131,255,0.18),rgba(76,199,217,0.16));}
+  .rail .fill{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:6px;background:linear-gradient(180deg,var(--rail-end),var(--rail-start));transition:height .45s cubic-bezier(.2,.9,.2,1);}
+
+  .row{display:grid;grid-template-columns:1fr 64px 1fr;align-items:start;gap:12px;position:relative;}
+  .dot{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid rgba(124,131,255,0.92);box-shadow:0 6px 18px rgba(124,131,255,0.12);margin:0 auto;transition:all .35s ease;}
+  .dot.visited{background:linear-gradient(135deg,var(--rail-end),var(--rail-start));box-shadow:0 10px 28px rgba(76,199,217,0.15),0 0 18px rgba(124,131,255,0.18);transform:scale(1.06);}
+  .slot{display:flex;justify-content:flex-end;}
+  .slot.right{justify-content:flex-start;}
+
+  .capsule-wrap{max-width:400px;width:100%;}
+  .capsule{display:inline-flex;gap:12px;align-items:center;padding:12px 18px;border-radius:var(--pill-radius);color:white;cursor:pointer;background:linear-gradient(135deg,rgba(124,131,255,0.98),rgba(76,199,217,0.95));box-shadow:var(--shadow);font-weight:700;transition:.18s;}
+  .capsule:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(16,24,40,0.12);}
+  .capsule svg{flex:0 0 28px;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,0.08);padding:4px}
+  .capsule .title{font-size:15px;color:#fff;}
+
+  /* Overlay modal */
+  .overlay {
+    position:fixed; inset:0;
+    background:rgba(0,0,0,0.55);
+    display:none; align-items:center; justify-content:center;
+    z-index:1000;
+  }
+  .overlay.open { display:flex; }
+  .overlay-content {
+    width:85%; max-width:780px;
+    max-height:90vh; overflow-y:auto;
+    background:linear-gradient(135deg,#ffffff,#f9fbff);
+    border-radius:18px; box-shadow:0 20px 60px rgba(0,0,0,0.2);
+    padding:28px; animation:fadeIn .4s ease;
+    position:relative;
+  }
+  @keyframes fadeIn {
+    from { transform:scale(0.95); opacity:0; }
+    to { transform:scale(1); opacity:1; }
+  }
+  .overlay h3{margin-top:0;font-size:20px;color:#2d3748;}
+  .overlay ul{line-height:1.6;margin:0;padding-left:20px;}
+  .overlay li{margin-bottom:8px;font-size:15px;}
+  .overlay .close-btn {
+    position:absolute;top:14px;right:18px;
+    font-size:20px;background:none;border:none;cursor:pointer;
+  }
+  .nav-buttons {
+    margin-top:20px; display:flex; justify-content:space-between;
+  }
+  .nav-buttons button {
+    background:linear-gradient(135deg,var(--rail-start),var(--rail-end));
+    border:none; color:white; padding:10px 18px;
+    border-radius:10px; cursor:pointer; font-weight:600;
+    transition:.25s;
+  }
+  .nav-buttons button:hover { transform:translateY(-2px); }
+
+  /* collapsible (accordion) styles - only affect overlay internals */
+  .collapsible {
+    background:#eef2ff;
+    cursor:pointer;
+    padding:12px 14px;
+    margin:10px 0 6px;
+    border-radius:8px;
+    border:none;
+    width:100%;
+    text-align:left;
+    font-size:15px;
+    font-weight:700;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .collapsible .label { flex:1; text-align:left; }
+  .collapsible .arrow {
+    display:inline-block;
+    transition:transform .28s cubic-bezier(.2,.9,.2,1);
+    font-size:16px;
+    line-height:1;
+    margin-left:12px;
+  }
+  .content {
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .32s cubic-bezier(.2,.9,.2,1), padding .28s;
+    padding-left:14px;
+  }
+  .content.open { padding-top:8px; padding-bottom:8px; }
+  .content ul { margin:6px 0 10px; padding-left:18px; }
+  .content li { margin-bottom:6px; font-size:14px; color:#455569; }
+
+  .skill-block {
+  background: #f9fbff;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.skill-block h4 {
+  margin: 0 0 6px;
+  color: #334;
+}
+
+.skill-block ul {
+  margin: 0 0 6px;
+  padding-left: 20px;
+}
+
+.skill-block a {
+  color: #0077cc;
+  text-decoration: none;
+}
+
+.skill-block a:hover {
+  text-decoration: underline;
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">WR</div>
+    <div>
+      <h1>Web Development Roadmap</h1>
+      <p class="lead">Click each level to explore skills and milestones.</p>
+    </div>
+  </header>
+
+  <main class="timeline" id="timeline">
+    <div class="rail"><div class="fill" id="railFill"></div></div>
+
+    <!-- Level 6 -->
+    <div class="row">
+      <div class="slot left"></div>
+      <div style="grid-column:2;display:flex;justify-content:center;"><div class="dot" id="dot-6"></div></div>
+      <div class="slot right">
+        <div class="capsule-wrap">
+          <div class="capsule" data-step="6">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16M7 6v12" />
+            </svg>
+            <div class="title">Level 6 — Deployment & Scaling</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level 5 -->
+    <div class="row">
+      <div class="slot left">
+        <div class="capsule-wrap">
+          <div class="capsule" data-step="5">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9 4.03 9 9 9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3v18" />
+            </svg>
+            <div class="title">Level 5 — Back-End Development</div>
+          </div>
+        </div>
+      </div>
+      <div style="grid-column:2;display:flex;justify-content:center;"><div class="dot" id="dot-5"></div></div>
+      <div class="slot right"></div>
+    </div>
+
+    <!-- Level 4 -->
+    <div class="row">
+      <div class="slot left"></div>
+      <div style="grid-column:2;display:flex;justify-content:center;"><div class="dot" id="dot-4"></div></div>
+      <div class="slot right">
+        <div class="capsule-wrap">
+          <div class="capsule" data-step="4">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.6">
+              <rect x="7" y="2" width="10" height="20" rx="2" />
+              <circle cx="12" cy="18" r="1" />
+            </svg>
+            <div class="title">Level 4 — Advanced Front-End</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level 3 -->
+    <div class="row">
+      <div class="slot left">
+        <div class="capsule-wrap">
+          <div class="capsule" data-step="3">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h4v4H4v-4zM8 12h4v4H8v-4zM12 12h4v4h-4v-4zM16 12h4v4h-4v-4z" />
+            </svg>
+            <div class="title">Level 3 — Intermediate JS</div>
+          </div>
+        </div>
+      </div>
+      <div style="grid-column:2;display:flex;justify-content:center;"><div class="dot" id="dot-3"></div></div>
+      <div class="slot right"></div>
+    </div>
+
+    <!-- Level 2 -->
+    <div class="row">
+      <div class="slot left"></div>
+      <div style="grid-column:2;display:flex;justify-content:center;"><div class="dot" id="dot-2"></div></div>
+      <div class="slot right">
+        <div class="capsule-wrap">
+          <div class="capsule" data-step="2">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4l12-12a2.828 2.828 0 00-4-4L4 16v4z" />
+            </svg>
+            <div class="title">Level 2 — Styling & Layouts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level 1 -->
+    <div class="row">
+      <div class="slot left">
+        <div class="capsule-wrap">
+          <div class="capsule" data-step="1">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6l2 2 8-8M12 6L2 16m10-10v16" />
+            </svg>
+            <div class="title">Level 1 — Foundations</div>
+          </div>
+        </div>
+      </div>
+      <div style="grid-column:2;display:flex;justify-content:center;"><div class="dot" id="dot-1"></div></div>
+      <div class="slot right"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay">
+  <div class="overlay-content" id="overlayContent">
+    <button class="close-btn" id="closeOverlay">&times;</button>
+    <div id="overlayBody"></div>
+    <div class="nav-buttons">
+      <button id="prevBtn">← Previous</button>
+      <button id="nextBtn">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const steps = document.querySelectorAll('.capsule');
+  const dots = document.querySelectorAll('.dot');
+  const fill = document.getElementById('railFill');
+  const timeline = document.getElementById('timeline');
+
+  const overlay = document.getElementById('overlay');
+  const overlayBody = document.getElementById('overlayBody');
+  const closeBtn = document.getElementById('closeOverlay');
+  const nextBtn = document.getElementById('nextBtn');
+  const prevBtn = document.getElementById('prevBtn');
+
+
+const details = {
+  1: {
+    title: "Level 1 — Foundations",
+    items: [
+      "Understand how the web works: browsers, servers, DNS, HTTP/HTTPS.",
+      "HTML basics: structure, forms, semantic elements, best practices.",
+      "CSS basics: selectors, colors, typography, responsive basics.",
+      "JavaScript basics: variables, functions, loops, DOM intro.",
+      "Version control: Git fundamentals, branching, GitHub workflows.",
+      "Project: Build a personal static portfolio website."
+    ],
+    skills: [
+      {
+        name: "HTML Basics",
+        resources: [
+          { label: "MDN HTML Guide", url: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
+          { label: "W3Schools HTML", url: "https://www.w3schools.com/html/" }
+        ],
+        project: "Build a simple resume page with headings, lists, images, and a contact form."
+      },
+      {
+        name: "CSS Basics",
+        resources: [
+          { label: "MDN CSS Guide", url: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
+          { label: "Flexbox Froggy Game", url: "https://flexboxfroggy.com/" }
+        ],
+        project: "Style your resume with colors, fonts, and make it responsive."
+      },
+      {
+        name: "JavaScript Basics",
+        resources: [
+          { label: "MDN JavaScript", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
+          { label: "JavaScript.info", url: "https://javascript.info/" }
+        ],
+        project: "Add interactivity to your resume page (like a button that toggles skills)."
+      },
+      {
+        name: "Git & Version Control",
+        resources: [
+          { label: "Git Handbook", url: "https://guides.github.com/introduction/git-handbook/" },
+          { label: "Learn Git Branching", url: "https://learngitbranching.js.org/" }
+        ],
+        project: "Create a GitHub repo for your resume project and practice commits."
+      }
+    ]
+  },
+  2: {
+    title: "Level 2 — Styling & Layouts",
+    items: [
+      "CSS fundamentals: selectors, cascade, specificity mastery.",
+      "Box model, positioning, floats, flexbox, grid systems.",
+      "Responsive design with media queries & mobile-first approach.",
+      "CSS preprocessors: SASS, LESS, nesting, mixins, variables.",
+      "UI libraries: Bootstrap, Tailwind, Material UI basics.",
+      "Project: Recreate a modern landing page pixel-perfect."
+    ],
+    skills: [
+      {
+        name: "Flexbox",
+        resources: [
+          { label: "CSS Tricks Flexbox Guide", url: "https://css-tricks.com/snippets/css/a-guide-to-flexbox/" },
+          { label: "Flexbox Froggy Game", url: "https://flexboxfroggy.com/" }
+        ],
+        project: "Build a responsive navigation bar with Flexbox."
+      },
+      {
+        name: "Grid",
+        resources: [
+          { label: "MDN CSS Grid", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout" },
+          { label: "Grid Garden Game", url: "https://cssgridgarden.com/" }
+        ],
+        project: "Create a photo gallery layout using CSS Grid."
+      },
+      {
+        name: "Responsive Design",
+        resources: [
+          { label: "MDN Responsive Design", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design" },
+          { label: "FreeCodeCamp Responsive Web Design", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/" }
+        ],
+        project: "Make your landing page adapt to mobile, tablet, and desktop."
+      }
+    ]
+  },
+  3: {
+    title: "Level 3 — Intermediate JavaScript",
+    items: [
+      "ES6+ features: let/const, arrow functions, spread/rest, modules.",
+      "Asynchronous JS: promises, async/await, fetch API, APIs.",
+      "DOM manipulation: createElement, events, event delegation.",
+      "Error handling: try/catch, debugging with browser DevTools.",
+      "Common design patterns: module, observer, singleton.",
+      "Project: Build a weather app using an external API."
+    ],
+    skills: [
+      {
+        name: "ES6+ Features",
+        resources: [
+          { label: "MDN ES6 Features", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference" },
+          { label: "ES6 Guide", url: "https://www.freecodecamp.org/news/ecmascript-6/" }
+        ],
+        project: "Convert an old JS project into ES6+ with modules and arrow functions."
+      },
+      {
+        name: "Async JavaScript",
+        resources: [
+          { label: "JavaScript.info Async", url: "https://javascript.info/async" },
+          { label: "MDN Fetch API", url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" }
+        ],
+        project: "Build a weather app using a free weather API."
+      },
+      {
+        name: "DOM Manipulation",
+        resources: [
+          { label: "MDN DOM Guide", url: "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model" },
+          { label: "Eloquent JavaScript DOM", url: "https://eloquentjavascript.net/14_dom.html" }
+        ],
+        project: "Create a to-do list app with add/remove functionality."
+      }
+    ]
+  },
+  4: {
+    title: "Level 4 — Advanced Front-End",
+    items: [
+      "Frameworks: React, Vue, Angular basics + comparison.",
+      "State management: Redux, Vuex, Zustand, context API.",
+      "Routing concepts: Single Page Applications, React Router, Vue Router.",
+      "Performance: lazy loading, code splitting, memoization.",
+      "Accessibility: WCAG, ARIA roles, semantic HTML review.",
+      "Project: Build a multipage React or Vue app with routing."
+    ],
+    skills: [
+      {
+        name: "React Basics",
+        resources: [
+          { label: "React Official Docs", url: "https://react.dev/" },
+          { label: "Scrimba React Course", url: "https://scrimba.com/learn/learnreact" }
+        ],
+        project: "Build a React counter app with hooks."
+      },
+      {
+        name: "State Management",
+        resources: [
+          { label: "Redux Docs", url: "https://redux.js.org/" },
+          { label: "React Context API", url: "https://react.dev/reference/react/useContext" }
+        ],
+        project: "Build a shopping cart using Context API or Redux."
+      },
+      {
+        name: "Routing",
+        resources: [
+          { label: "React Router Docs", url: "https://reactrouter.com/" },
+          { label: "Vue Router Docs", url: "https://router.vuejs.org/" }
+        ],
+        project: "Create a blog app with multiple routes."
+      }
+    ]
+  },
+  5: {
+    title: "Level 5 — Back-End Development",
+    items: [
+      "Server-side programming: Node.js/Express, Django, Spring Boot.",
+      "Databases: SQL (MySQL, PostgreSQL), NoSQL (MongoDB, Redis).",
+      "API design: REST principles, GraphQL schemas, pagination.",
+      "Authentication: sessions, JWT, OAuth2, cookies.",
+      "Security: hashing passwords, HTTPS, input validation, CORS.",
+      "Project: Develop a REST API with authentication and database."
+    ],
+    skills: [
+      {
+        name: "Node.js & Express",
+        resources: [
+          { label: "Express Docs", url: "https://expressjs.com/" },
+          { label: "Node.js Crash Course", url: "https://www.youtube.com/watch?v=fBNz5xF-Kx4" }
+        ],
+        project: "Build a REST API for notes with CRUD operations."
+      },
+      {
+        name: "Databases",
+        resources: [
+          { label: "PostgreSQL Docs", url: "https://www.postgresql.org/docs/" },
+          { label: "MongoDB Docs", url: "https://www.mongodb.com/docs/" }
+        ],
+        project: "Connect your API to a database and implement CRUD."
+      },
+      {
+        name: "Authentication & Security",
+        resources: [
+          { label: "JWT Guide", url: "https://jwt.io/introduction" },
+          { label: "OWASP Security Guide", url: "https://owasp.org/" }
+        ],
+        project: "Add login/signup with JWT authentication to your API."
+      }
+    ]
+  },
+  6: {
+    title: "Level 6 — Deployment & Scaling",
+    items: [
+      "Hosting: AWS, Azure, Google Cloud, Vercel, Netlify.",
+      "Containerization: Docker basics, Kubernetes introduction.",
+      "CI/CD pipelines: GitHub Actions, Jenkins, GitLab CI.",
+      "Scaling strategies: load balancers, CDNs, caching layers.",
+      "Monitoring & logging: Prometheus, Grafana, ELK stack.",
+      "Project: Deploy your full-stack app with CI/CD and monitoring."
+    ],
+    skills: [
+      {
+        name: "Hosting",
+        resources: [
+          { label: "Netlify Docs", url: "https://docs.netlify.com/" },
+          { label: "Vercel Docs", url: "https://vercel.com/docs" }
+        ],
+        project: "Deploy your portfolio site on Netlify or Vercel."
+      },
+      {
+        name: "Docker Basics",
+        resources: [
+          { label: "Docker Docs", url: "https://docs.docker.com/get-started/" },
+          { label: "Play With Docker", url: "https://labs.play-with-docker.com/" }
+        ],
+        project: "Containerize your Node.js API with Docker."
+      },
+      {
+        name: "CI/CD",
+        resources: [
+          { label: "GitHub Actions Docs", url: "https://docs.github.com/en/actions" },
+          { label: "GitLab CI Docs", url: "https://docs.gitlab.com/ee/ci/" }
+        ],
+        project: "Set up GitHub Actions to auto-deploy your app on push."
+      }
+    ]
+  }
+};
+
+    let currentStep = null;
+
+  function openOverlay(step) {
+    currentStep = step;
+    renderStep(currentStep);
+    overlay.classList.add('open');
+    document.body.style.overflow = "hidden";
+    if (dots[6-step]) dots[6-step].classList.add("visited");
+    setFillToDot(dots[6-step]);
+  }
+
+  function closeOverlay() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = "";
+  }
+
+  function renderStep(level) {
+    const step = details[level];
+    if (!step) return;
+
+    const itemsHTML = step.items.map(item => `<li> ${item}</li>`).join("");
+
+    const skillsHTML = step.skills
+      ? step.skills.map(skill => `
+          <div class="skill-block">
+            <h4> ${skill.name}</h4>
+            <ul>
+              ${skill.resources.map(r => `<li><a href="${r.url}" target="_blank">${r.label}</a></li>`).join("")}
+            </ul>
+            <p><strong>Mini Project:</strong> ${skill.project}</p>
+          </div>
+        `).join("")
+      : "";
+
+    overlayBody.innerHTML = `
+      <h2>${step.title}</h2>
+      <h3> Learning Goals</h3>
+      <ul>${itemsHTML}</ul>
+      <p> </p>
+      <h3> Skills, Resources & Projects</h3>
+      ${skillsHTML}
+    `;
+
+    prevBtn.disabled = currentStep === 1;
+    nextBtn.disabled = currentStep === 6;
+  }
+
+  function setFillToDot(dotEl) {
+    if (!dotEl) return;
+    const railRect = timeline.getBoundingClientRect();
+    const dotRect = dotEl.getBoundingClientRect();
+    const dotCenterY = dotRect.top + dotRect.height / 2 - railRect.top;
+    const fillHeight = Math.max(0, railRect.height - dotCenterY);
+    fill.style.height = fillHeight + 'px';
+  }
+
+  // attach capsule click handlers
+  steps.forEach(cap=>{
+    cap.addEventListener("click",()=> openOverlay(Number(cap.dataset.step)));
+  });
+
+  // overlay controls
+  closeBtn.addEventListener("click", closeOverlay);
+  overlay.addEventListener("click", e => { if(e.target === overlay) closeOverlay(); });
+
+  nextBtn.addEventListener("click", () => {
+    if(currentStep < 6){
+      currentStep++;
+      renderStep(currentStep);
+      if (dots[6-currentStep]) dots[6-currentStep].classList.add("visited");
+      setFillToDot(dots[6-currentStep]);
+    }
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if(currentStep > 1){
+      currentStep--;
+      renderStep(currentStep);
+      setFillToDot(dots[6-currentStep]);
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeOverlay();
+  });
+
+})();
+</script>
+</body>
+</html>

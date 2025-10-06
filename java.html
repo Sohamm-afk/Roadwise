@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Professional Java Development Roadmap</title>
+<style>
+  :root{
+    --bg-1:#fbfdff; --bg-2:#eef6ff; --panel:#ffffff;
+    --rail-start:#7c83ff; --rail-end:#4cc7d9;
+    --muted:#5b6770; --shadow:0 8px 24px rgba(16,24,40,0.08);
+    --pill-radius:28px; --accent-text:#0f1724; --gap:56px;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  }
+  html,body{margin:0;height:100%;background:linear-gradient(180deg,var(--bg-1),var(--bg-2));color:var(--accent-text);}
+  .container{max-width:960px;margin:28px auto;padding:28px;}
+  header{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+  .brand{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--rail-start),var(--rail-end));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:0 12px 30px rgba(76,199,217,0.12);}  
+  h1{margin:0;font-size:20px}
+  p.lead{margin:6px 0 0;color:var(--muted);font-size:16px}
+
+  .timeline{display:flex;flex-direction:column-reverse;gap:var(--gap);position:relative;padding:28px 12px;}
+  .rail{position:absolute;left:50%;transform:translateX(-50%);width:6px;top:0;bottom:0;border-radius:6px;background:linear-gradient(180deg,rgba(124,131,255,0.18),rgba(76,199,217,0.16));}
+  .rail .fill{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:6px;background:linear-gradient(180deg,var(--rail-end),var(--rail-start));transition:height .45s cubic-bezier(.2,.9,.2,1);} 
+
+  .row{display:grid;grid-template-columns:1fr 64px 1fr;align-items:start;gap:12px;position:relative;}
+  .dot{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid rgba(124,131,255,0.92);box-shadow:0 6px 18px rgba(124,131,255,0.12);margin:0 auto;transition:all .35s ease;}
+  .dot.visited{background:linear-gradient(135deg,var(--rail-end),var(--rail-start));box-shadow:0 10px 28px rgba(76,199,217,0.15),0 0 18px rgba(124,131,255,0.18);transform:scale(1.06);}  
+  .slot{display:flex;justify-content:flex-end;}
+  .slot.right{justify-content:flex-start;}
+
+  .capsule-wrap{max-width:400px;width:100%;}
+  .capsule{display:inline-flex;gap:12px;align-items:center;padding:12px 18px;border-radius:var(--pill-radius);color:white;cursor:pointer;background:linear-gradient(135deg,rgba(124,131,255,0.98),rgba(76,199,217,0.95));box-shadow:var(--shadow);font-weight:700;transition:.18s;}
+  .capsule:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(16,24,40,0.12);} 
+  .capsule svg{flex:0 0 28px;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,0.08);padding:4px}
+  .capsule .title{font-size:15px;color:#fff;}
+
+  /* Overlay modal */
+  .overlay {
+    position:fixed; inset:0;
+    background:rgba(0,0,0,0.55);
+    display:none; align-items:center; justify-content:center;
+    z-index:1000;
+  }
+  .overlay.open { display:flex; }
+  .overlay-content {
+    width:85%; max-width:780px;
+    max-height:90vh; overflow-y:auto;
+    background:linear-gradient(135deg,#ffffff,#f9fbff);
+    border-radius:18px; box-shadow:0 20px 60px rgba(0,0,0,0.2);
+    padding:28px; animation:fadeIn .4s ease;
+    position:relative;
+  }
+  @keyframes fadeIn {
+    from { transform:scale(0.95); opacity:0; }
+    to { transform:scale(1); opacity:1; }
+  }
+  .overlay h3{margin-top:0;font-size:20px;color:#2d3748;}
+  .overlay ul{line-height:1.6;margin:0;padding-left:20px;}
+  .overlay li{margin-bottom:8px;font-size:15px;}
+  .overlay .close-btn {
+    position:absolute;top:14px;right:18px;
+    font-size:20px;background:none;border:none;cursor:pointer;
+  }
+  .nav-buttons {
+    margin-top:20px; display:flex; justify-content:space-between;
+  }
+  .nav-buttons button {
+    background:linear-gradient(135deg,var(--rail-start),var(--rail-end));
+    border:none; color:white; padding:10px 18px;
+    border-radius:10px; cursor:pointer; font-weight:600;
+    transition:.25s;
+  }
+  .nav-buttons button:hover { transform:translateY(-2px); }
+
+  /* collapsible (accordion) styles - only affect overlay internals */
+  .collapsible {
+    background:#eef2ff;
+    cursor:pointer;
+    padding:12px 14px;
+    margin:10px 0 6px;
+    border-radius:8px;
+    border:none;
+    width:100%;
+    text-align:left;
+    font-size:15px;
+    font-weight:700;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .collapsible .label { flex:1; text-align:left; }
+  .collapsible .arrow {
+    display:inline-block;
+    transition:transform .28s cubic-bezier(.2,.9,.2,1);
+    font-size:16px;
+    line-height:1;
+    margin-left:12px;
+  }
+  .content {
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .32s cubic-bezier(.2,.9,.2,1), padding .28s;
+    padding-left:14px;
+  }
+  .content.open { padding-top:8px; padding-bottom:8px; }
+  .content ul { margin:6px 0 10px; padding-left:18px; }
+  .content li { margin-bottom:6px; font-size:14px; color:#455569; }
+
+  .skill-block {
+  background: #f9fbff;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.skill-block h4 {
+  margin: 0 0 6px;
+  color: #334;
+}
+
+.skill-block ul {
+  margin: 0 0 6px;
+  padding-left: 20px;
+}
+
+.skill-block a {
+  color: #0077cc;
+  text-decoration: none;
+}
+
+.skill-block a:hover {
+  text-decoration: underline;
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">JR</div>
+    <div>
+      <h1>Java Development Roadmap</h1>
+      <p class="lead">Click each level to explore skills, resources and mini-projects — from Core Java to Full-Stack Java.</p>
+    </div>
+  </header>
+
+  <main class="timeline" id="timeline">
+    <div class="rail"><div class="fill" id="railFill"></div></div>
+
+    <!-- Level 6 -->
+    <div class="row">
+      <div class="slot left"></div>
+      <div style="grid-column:2;display:flex;justify-content:center;"><div class="dot" id="dot-6"></div></div>
+      <div class="slot right">
+        <div class="capsule-wrap">
+          <div class="capsule" data-step="6">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M3 12h18M3 17h18" />
+            </svg>
+            <div class="title">Level 6 — Deployment, Architecture & Career</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level 5 -->
+    <div class="row">
+      <div class="slot left">
+        <div class="capsule-wrap">
+          <div class="capsule" data-step="5">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9 4.03 9 9 9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3v18" />
+            </svg>
+            <div class="title">Level 5 — Backend & APIs (Spring)</div>
+          </div>
+        </div>
+      </div>
+      <div style="grid-column:2;display:flex;justify-content:center;"><div class="dot" id="dot-5"></div></div>
+      <div class="slot right"></div>
+    </div>
+
+    <!-- Level 4 -->
+    <div class="row">
+      <div class="slot left"></div>
+      <div style="grid-column:2;display:flex;justify-content:center;"><div class="dot" id="dot-4"></div></div>
+      <div class="slot right">
+        <div class="capsule-wrap">
+          <div class="capsule" data-step="4">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.6">
+              <rect x="7" y="2" width="10" height="20" rx="2" />
+              <circle cx="12" cy="18" r="1" />
+            </svg>
+            <div class="title">Level 4 — Concurrency, Testing & Tooling</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level 3 -->
+    <div class="row">
+      <div class="slot left">
+        <div class="capsule-wrap">
+          <div class="capsule" data-step="3">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h4v4H4v-4zM8 12h4v4H8v-4zM12 12h4v4h-4v-4zM16 12h4v4h-4v-4z" />
+            </svg>
+            <div class="title">Level 3 — Collections, Streams & Modularity</div>
+          </div>
+        </div>
+      </div>
+      <div style="grid-column:2;display:flex;justify-content:center;"><div class="dot" id="dot-3"></div></div>
+      <div class="slot right"></div>
+    </div>
+
+    <!-- Level 2 -->
+    <div class="row">
+      <div class="slot left"></div>
+      <div style="grid-column:2;display:flex;justify-content:center;"><div class="dot" id="dot-2"></div></div>
+      <div class="slot right">
+        <div class="capsule-wrap">
+          <div class="capsule" data-step="2">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4l12-12a2.828 2.828 0 00-4-4L4 16v4z" />
+            </svg>
+            <div class="title">Level 2 — OOP & Core Language</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level 1 -->
+    <div class="row">
+      <div class="slot left">
+        <div class="capsule-wrap">
+          <div class="capsule" data-step="1">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6l2 2 8-8M12 6L2 16m10-10v16" />
+            </svg>
+            <div class="title">Level 1 — Foundations & Environment</div>
+          </div>
+        </div>
+      </div>
+      <div style="grid-column:2;display:flex;justify-content:center;"><div class="dot" id="dot-1"></div></div>
+      <div class="slot right"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay">
+  <div class="overlay-content" id="overlayContent">
+    <button class="close-btn" id="closeOverlay">&times;</button>
+    <div id="overlayBody"></div>
+    <div class="nav-buttons">
+      <button id="prevBtn">← Previous</button>
+      <button id="nextBtn">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const steps = document.querySelectorAll('.capsule');
+  const dots = document.querySelectorAll('.dot');
+  const fill = document.getElementById('railFill');
+  const timeline = document.getElementById('timeline');
+
+  const overlay = document.getElementById('overlay');
+  const overlayBody = document.getElementById('overlayBody');
+  const closeBtn = document.getElementById('closeOverlay');
+  const nextBtn = document.getElementById('nextBtn');
+  const prevBtn = document.getElementById('prevBtn');
+
+
+const details = {
+  1: {
+    title: "Level 1 — Foundations & Environment",
+    items: [
+      "Install JDK & set up environment (JDK 11/17+), choose an IDE (IntelliJ IDEA, Eclipse, VS Code).",
+      "Java syntax: variables, primitive types, operators, control flow.",
+      "Project structure, packages, compilation (javac) and running (java).",
+      "Read and write files, basic I/O and exception handling.",
+      "Use build tools: Maven or Gradle (project structure, dependencies).",
+      "Project: Create a CLI-based contact manager (CRUD) saved to a file."
+    ],
+    skills: [
+      {
+        name: "Setup & Tooling",
+        resources: [
+          { label: "Download JDK (Adoptium)", url: "https://adoptium.net/" },
+          { label: "IntelliJ IDEA Guide", url: "https://www.jetbrains.com/idea/" }
+        ],
+        project: "Create a Maven project, write a Main class that parses arguments and prints help."
+      },
+      {
+        name: "Java Syntax & Basics",
+        resources: [
+          { label: "Oracle Java Tutorials", url: "https://docs.oracle.com/javase/tutorial/" },
+          { label: "W3Schools Java", url: "https://www.w3schools.com/java/" }
+        ],
+        project: "Build a CLI contact manager using file-based persistence."
+      }
+    ]
+  },
+  2: {
+    title: "Level 2 — OOP & Core Language",
+    items: [
+      "Object-oriented principles: classes, objects, inheritance, polymorphism, encapsulation.",
+      "Interfaces, abstract classes, enums, inner classes and records (Java 16+).",
+      "Exception hierarchy and best practices for checked vs unchecked exceptions.",
+      "Generics and type-safety basics.",
+      "Packages, visibility modifiers and API design basics.",
+      "Project: Model a library system with lending, members, and books (OOP-focused)."
+    ],
+    skills: [
+      {
+        name: "OOP Design",
+        resources: [
+          { label: "Head First Java (book)", url: "https://www.oreilly.com/library/view/head-first-java/" },
+          { label: "Effective Java (Joshua Bloch)", url: "https://www.oreilly.com/library/view/effective-java/" }
+        ],
+        project: "Design and implement a library lending system with unit tests."
+      },
+      {
+        name: "Generics & APIs",
+        resources: [
+          { label: "Generics (Oracle)", url: "https://docs.oracle.com/javase/tutorial/extra/generics/" },
+          { label: "Designing APIs (article)", url: "https://www.baeldung.com/java-api-design" }
+        ],
+        project: "Create a small reusable utility library and publish it locally with Maven."
+      }
+    ]
+  },
+  3: {
+    title: "Level 3 — Collections, Streams & Modularity",
+    items: [
+      "Deep dive into Collections: List, Set, Map implementations and when to use them.",
+      "Performance characteristics: Big-O for common operations.",
+      "Streams API and functional programming: map/filter/reduce, collectors, parallel streams.",
+      "Optional, Date & Time API (java.time), and locale-aware formatting.",
+      "Modular Java (JPMS) basics and multi-module projects.",
+      "Project: Build a data-processing tool that ingests CSV, transforms with Streams, and outputs summary stats."
+    ],
+    skills: [
+      {
+        name: "Collections & Performance",
+        resources: [
+          { label: "Java Collections Guide (Oracle)", url: "https://docs.oracle.com/en/java/javase/" },
+          { label: "Guide to Java Collections (Baeldung)", url: "https://www.baeldung.com/java-collections" }
+        ],
+        project: "Implement a small in-memory cache and benchmark different Map implementations."
+      },
+      {
+        name: "Streams & Functional",
+        resources: [
+          { label: "Java Streams (Oracle)", url: "https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html" },
+          { label: "Java Stream Examples (Baeldung)", url: "https://www.baeldung.com/java-8-streams" }
+        ],
+        project: "Create a CSV analyzer using Streams to compute aggregates and produce reports."
+      }
+    ]
+  },
+  4: {
+    title: "Level 4 — Concurrency, Testing & Tooling",
+    items: [
+      "Concurrency fundamentals: threads, Runnable/Callable, ExecutorService, thread pools.",
+      "Synchronization, locks, volatile, atomic variables and common concurrency pitfalls.",
+      "Reactive & async approaches: CompletableFuture, reactive streams (Project Reactor).",
+      "Automated testing: JUnit 5, Mockito, integration testing approaches.",
+      "Build tooling: Maven/Gradle advanced features, debugging and profiling (JVisualVM, Flight Recorder).",
+      "Project: Build a multithreaded crawler or producer-consumer app with tests."
+    ],
+    skills: [
+      {
+        name: "Concurrency",
+        resources: [
+          { label: "Java Concurrency Tutorial", url: "https://docs.oracle.com/javase/tutorial/essential/concurrency/" },
+          { label: "Java Concurrency in Practice (book)", url: "https://jcip.net/" }
+        ],
+        project: "Build a multi-threaded downloader with a fixed thread pool and retry logic."
+      },
+      {
+        name: "Testing & CI",
+        resources: [
+          { label: "JUnit 5 User Guide", url: "https://junit.org/junit5/docs/current/user-guide/" },
+          { label: "Mockito Guide", url: "https://site.mockito.org/" }
+        ],
+        project: "Write unit and integration tests for your API and wire them into GitHub Actions."
+      }
+    ]
+  },
+  5: {
+    title: "Level 5 — Backend & APIs (Spring)",
+    items: [
+      "Spring ecosystem: Spring Core, Spring Boot, Spring Data JPA, Spring Security.",
+      "Building RESTful APIs, DTOs, validation, error handling and pagination.",
+      "Persistence: JPA/Hibernate, transactions, connection pooling, migrations (Flyway/Liquibase).",
+      "Authentication & authorization: JWT, OAuth2, role-based access control.",
+      "Messaging & async: Kafka, RabbitMQ basics and integration with Spring.",
+      "Project: Build a full CRUD REST API with authentication, database and tests."
+    ],
+    skills: [
+      {
+        name: "Spring Boot & REST",
+        resources: [
+          { label: "Spring Boot Docs", url: "https://spring.io/projects/spring-boot" },
+          { label: "Building RESTful APIs (Baeldung)", url: "https://www.baeldung.com/rest-with-spring-series" }
+        ],
+        project: "Create a task-manager API with Spring Boot, JPA and H2/Postgres."
+      },
+      {
+        name: "Databases & ORM",
+        resources: [
+          { label: "PostgreSQL Docs", url: "https://www.postgresql.org/docs/" },
+          { label: "Hibernate Docs", url: "https://hibernate.org/orm/documentation/" }
+        ],
+        project: "Add database migrations and write complex queries & indices for performance."
+      }
+    ]
+  },
+  6: {
+    title: "Level 6 — Deployment, Architecture & Career",
+    items: [
+      "Containerization: Docker images for Java apps, multi-stage builds and slim images.",
+      "Orchestration & platforms: Kubernetes basics, Helm charts, and managed services.",
+      "CI/CD: GitHub Actions / GitLab CI pipelines, automated tests and deployments.",
+      "Observability: logging, metrics (Micrometer/Prometheus), distributed tracing (Jaeger).",
+      "Scaling & design: microservices vs monolith, API gateways, circuit breakers, caching (Redis).",
+      "Project: Containerize and deploy your Spring Boot app to cloud (Heroku, AWS ECS/EKS, GCP) with CI/CD and monitoring."
+    ],
+    skills: [
+      {
+        name: "Docker & Kubernetes",
+        resources: [
+          { label: "Docker Docs", url: "https://docs.docker.com/get-started/" },
+          { label: "Kubernetes Basics", url: "https://kubernetes.io/docs/tutorials/" }
+        ],
+        project: "Dockerize your API and deploy it to a small Kubernetes cluster or a managed platform."
+      },
+      {
+        name: "CI/CD & Observability",
+        resources: [
+          { label: "GitHub Actions Docs", url: "https://docs.github.com/en/actions" },
+          { label: "Micrometer & Prometheus", url: "https://micrometer.io/" }
+        ],
+        project: "Create a pipeline that runs tests, builds a Docker image, pushes to registry and deploys."
+      }
+    ]
+  }
+};
+
+    let currentStep = null;
+
+  function openOverlay(step) {
+    currentStep = step;
+    renderStep(currentStep);
+    overlay.classList.add('open');
+    document.body.style.overflow = "hidden";
+    if (dots[6-step]) dots[6-step].classList.add("visited");
+    setFillToDot(dots[6-step]);
+  }
+
+  function closeOverlay() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = "";
+  }
+
+  function renderStep(level) {
+    const step = details[level];
+    if (!step) return;
+
+    const itemsHTML = step.items.map(item => `<li> ${item}</li>`).join("");
+
+    const skillsHTML = step.skills
+      ? step.skills.map(skill => `
+          <div class="skill-block">
+            <h4> ${skill.name}</h4>
+            <ul>
+              ${skill.resources.map(r => `<li><a href=\"${r.url}\" target=\"_blank\">${r.label}</a></li>`).join("")}
+            </ul>
+            <p><strong>Mini Project:</strong> ${skill.project}</p>
+          </div>
+        `).join("")
+      : "";
+
+    overlayBody.innerHTML = `
+      <h2>${step.title}</h2>
+      <h3> Learning Goals</h3>
+      <ul>${itemsHTML}</ul>
+      <p> </p>
+      <h3> Skills, Resources & Projects</h3>
+      ${skillsHTML}
+    `;
+
+    prevBtn.disabled = currentStep === 1;
+    nextBtn.disabled = currentStep === 6;
+  }
+
+  function setFillToDot(dotEl) {
+    if (!dotEl) return;
+    const railRect = timeline.getBoundingClientRect();
+    const dotRect = dotEl.getBoundingClientRect();
+    const dotCenterY = dotRect.top + dotRect.height / 2 - railRect.top;
+    const fillHeight = Math.max(0, railRect.height - dotCenterY);
+    fill.style.height = fillHeight + 'px';
+  }
+
+  // attach capsule click handlers
+  steps.forEach(cap=>{
+    cap.addEventListener("click",()=> openOverlay(Number(cap.dataset.step)));
+  });
+
+  // overlay controls
+  closeBtn.addEventListener("click", closeOverlay);
+  overlay.addEventListener("click", e => { if(e.target === overlay) closeOverlay(); });
+
+  nextBtn.addEventListener("click", () => {
+    if(currentStep < 6){
+      currentStep++;
+      renderStep(currentStep);
+      if (dots[6-currentStep]) dots[6-currentStep].classList.add("visited");
+      setFillToDot(dots[6-currentStep]);
+    }
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if(currentStep > 1){
+      currentStep--;
+      renderStep(currentStep);
+      setFillToDot(dots[6-currentStep]);
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeOverlay();
+  });
+
+})();
+</script>
+</body>
+</html>

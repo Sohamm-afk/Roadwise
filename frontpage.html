@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadwise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2721/2721296.png" type="image/png">
+  <style>
+/* 🌟 GLOBAL STYLES */
+html {
+  scroll-behavior: smooth; /* Smooth scroll for nav links */
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f7faff;
+  color: #1a2b3c;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.main-container {
+  width: 95%;
+  max-width: 1600px;
+  background: linear-gradient(145deg, #ffffff 0%, #f5f9ff 100%);
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-top: 40px;
+  border: 1px solid #e6eaf5;
+  position: relative;
+}
+
+/* 🌐 HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 50px;
+  background-color: #fff;
+}
+
+.logo img {
+  height: 60px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 40px;
+}
+
+.nav ul li a {
+  text-decoration: none;
+  color: #1a2b3c;
+  font-weight: 600;
+  font-size: 18px;
+  transition: color 0.2s ease;
+}
+
+.nav ul li a:hover,
+.nav ul li a.active {
+  color: #2e63a3;
+}
+
+.nav-cta-button {
+  background-color: #2e63a3;
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.nav-cta-button:hover {
+  background-color: #1c4170;
+}
+
+/* 🦸‍♂️ HERO SECTION */
+.hero-section {
+  display: flex;
+  align-items: center;
+  padding: 100px 50px;
+  background: linear-gradient(90deg, #f7faff 40%, #d3e4f7 80%);
+}
+
+.text-content {
+  flex: 1;
+  padding-right: 50px;
+  z-index: 1;
+  color: #1a2b3c;
+}
+
+.text-content h1 {
+  font-size: 50px;
+  font-weight: 800;
+  margin: 0 0 20px 0;
+}
+
+.text-content p {
+  font-size: 18px;
+  margin: 0 0 30px 0;
+  color: #2b3f55;
+}
+
+.cta-button {
+  background-color: #2e63a3;
+  color: #fff;
+  text-decoration: none;
+  padding: 15px 40px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 18px;
+  transition: background-color 0.2s ease;
+}
+
+.cta-button:hover {
+  background-color: #1c4170;
+}
+
+.image-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image {
+  max-width: 90%;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* 🧩 FEATURES */
+.features-section {
+  text-align: center;
+  padding: 80px 50px;
+  background-color: #fff;
+}
+
+.features-section h2 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #2e63a3;
+  margin-bottom: 50px;
+}
+
+.features-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.feature {
+  background: #f7faff;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  padding: 30px;
+  width: 280px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.feature img {
+  width: 60px;
+  margin-bottom: 20px;
+}
+
+.feature h3 {
+  color: #1a2b3c;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.feature p {
+  color: #2b3f55;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 🎠 Infinite Carousel */
+.carousel-container {
+  margin: 60px auto;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(90deg, #d3e4f7 0%, #f7faff 100%);
+  padding: 50px 0;
+}
+
+.carousel {
+  display: flex;
+  gap: 30px;
+  animation: scrollLoop 25s linear infinite;
+}
+
+@keyframes scrollLoop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.card {
+  min-width: 250px;
+  height: 250px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  padding: 20px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;      
+  text-align: center;
+}
+
+.card img {
+  width: 60px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2e63a3;
+  margin: 0;
+}
+
+.card p {
+  font-size: 14px;
+  color: #2b3f55;
+  margin-top: 10px;
+  display: none;
+  max-width: 200px;
+  line-height: 1.4;
+}
+
+.card.active p,
+.card.active .explore-btn {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+
+.card.active {
+  transform: scale(1.15);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.explore-btn {
+  display: none;
+  margin-top: 15px;
+  padding: 8px 15px;
+  background-color: #2e63a3;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.explore-btn:hover {
+  background-color: #1c4170;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mission Section */
+.mission-section {
+  background: linear-gradient(180deg, #f7faff 0%, #d3e4f7 100%);
+  padding: 100px 50px;
+  text-align: center;
+}
+
+.mission-section h2 {
+  font-size: 36px;
+  color: #2e63a3;
+  margin-bottom: 50px;
+  font-weight: 800;
+}
+
+.mission-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 60px;
+}
+
+.mission-text {
+  max-width: 500px;
+  text-align: left;
+  line-height: 1.8;
+  font-size: 18px;
+  color: #2b3f55;
+}
+
+.mission-text strong {
+  color: #2e63a3;
+}
+
+.mission-image img {
+  width: 400px;
+  max-width: 90%;
+}
+
+/* Footer */
+.footer {
+  background-color: #1a2b3c;
+  color: #fff;
+  padding: 60px 40px 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-logo h3 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.footer-logo p {
+  color: #d3e4f7;
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #d3e4f7;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: #87CEFA;
+}
+
+.footer-contact p {
+  color: #c7d7e8;
+  margin: 6px 0;
+}
+
+/* Active link highlight on scroll */
+.nav ul li a.active {
+  color: #2e63a3;
+  font-weight: 700;
+}
+
+@media (max-width: 992px) {
+  .hero-section {
+    flex-direction: column;
+    padding: 50px 20px;
+    background: #d3e4f7;
+  }
+  .text-content {
+    text-align: center;
+    padding: 0;
+  }
+  .carousel {
+    animation-duration: 45s;
+  }
+}
+  </style>
+</head>
+<body>
+
+<div class="main-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/2721/2721296.png" alt="Roadwise Logo">
+    </div>
+    <nav class="nav">
+      <ul>
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#features">Roadmaps</a></li>
+        <li><a href="#carousel">Resources</a></li>
+        <li><a href="#mission">Contact</a></li>
+      </ul>
+      <a href="signup.html" class="nav-cta-button">Get Started</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main class="main-content">
+    <div id="hero" class="hero-section">
+      <div class="text-content">
+        <h1>A clear path to mastery, built around you.</h1>
+        <p>Personalized learning roadmaps that guide you step-by-step from beginner to expert.</p>
+        <a href="login.html" class="cta-button">Sign In</a>
+      </div>
+      <div class="image-content">
+        <img src="https://undraw.co/api/illustrations/learning_re_32qv.svg" alt="Roadwise" class="hero-image">
+      </div>
+    </div>
+  </main>
+
+  <!-- Features -->
+  <section id="features" class="features-section">
+    <h2>Why Choose Roadwise?</h2>
+    <div class="features-grid">
+      <div class="feature">
+        <img src="https://cdn-icons-png.flaticon.com/512/4228/4228708.png" alt="Personalized">
+        <h3>Personalized Learning</h3>
+        <p>Customized roadmaps that adapt to your goals and pace.</p>
+      </div>
+      <div class="feature">
+        <img src="https://cdn-icons-png.flaticon.com/512/2738/2738899.png" alt="Structured">
+        <h3>Structured Approach</h3>
+        <p>Follow clear milestones from beginner to expert without confusion.</p>
+      </div>
+      <div class="feature">
+        <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Community">
+        <h3>Expert Community</h3>
+        <p>Join mentors and learners who share your journey.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carousel -->
+  <section class="carousel-container">
+    <div id="carousel" class="carousel">
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2809/2809445.png" alt="Web Development">
+        <h3>Web Development</h3>
+        <p>Learn HTML, CSS, and JavaScript.<br>Explore backend, databases, and deployment.</p>
+        <a href="web.html" class="explore-btn">Explore</a>
+      </div>
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2920/2920244.png" alt="Java">
+        <h3>Java</h3>
+        <p>Start with core Java.<br>Dive into advanced concepts.</p>
+        <a href="java.html" class="explore-btn">Explore</a>
+      </div>
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/833/833314.png" alt="ReactJS">
+        <h3>ReactJS</h3>
+        <p>Understand JavaScript ES6.<br>Build full-stack apps with APIs.</p>
+        <a href="react.html" class="explore-btn">Explore</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section id="mission" class="mission-section">
+    <h2>Our Mission & Vision</h2>
+    <div class="mission-content">
+      <div class="mission-text">
+        <p>
+          At <strong>Roadwise</strong>, our mission is simple — to guide learners step-by-step
+          through clear, personalized roadmaps that make learning less confusing and more effective.
+        </p>
+        <p>
+          Whether you’re diving into coding, AI, or full-stack development, Roadwise helps you
+          stay focused, track your progress, and build real-world skills with confidence.
+        </p>
+      </div>
+      <div class="mission-image">
+        <img src="https://undraw.co/api/illustrations/goal_re_lu76.svg" alt="Mission Image">
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <h3>Roadwise</h3>
+        <p>Guiding learners to reach their goals through structured, step-by-step learning paths.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#features">Roadmaps</a></li>
+          <li><a href="#carousel">Resources</a></li>
+          <li><a href="#mission">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Get in Touch</h4>
+        <p>Email: support@roadwise.io</p>
+        <p>© 2025 Roadwise. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Carousel hover
+  const carousel = document.getElementById("carousel");
+  if (carousel) {
+    const clone = carousel.innerHTML;
+    carousel.innerHTML += clone;
+    carousel.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("mouseenter", () => {
+        carousel.style.animationPlayState = "paused";
+        card.classList.add("active");
+      });
+      card.addEventListener("mouseleave", () => {
+        carousel.style.animationPlayState = "running";
+        card.classList.remove("active");
+      });
+    });
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll("main, section");
+  const navLinks = document.querySelectorAll(".nav ul li a");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(section => {
+      const top = section.offsetTop - 100;
+      if (pageYOffset >= top) current = section.id || "hero";
+    });
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) link.classList.add("active");
+    });
+  });
+});
+</script>
+
+</body>
+</html>

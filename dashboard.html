@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Roadwise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2721/2721296.png" type="image/png">
+  <style>
+    html {
+      scroll-behavior: smooth; /* Smooth scrolling */
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f7faff;
+      color: #1a2b3c;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      height: 45px;
+    }
+
+    .logo h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #2e63a3;
+      margin: 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1a2b3c;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #2e63a3;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile img {
+      height: 45px;
+      width: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #2e63a3;
+    }
+
+    .profile span {
+      font-weight: 600;
+      color: #2e63a3;
+    }
+
+    main {
+      flex: 1;
+      padding: 60px 80px;
+    }
+
+    .welcome {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .welcome h1 {
+      font-size: 36px;
+      font-weight: 800;
+      color: #2e63a3;
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      color: #2b3f55;
+      font-size: 16px;
+    }
+
+    .progress-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      margin-bottom: 60px;
+    }
+
+    .progress-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      width: 280px;
+      padding: 25px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .progress-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+    }
+
+    .progress-card img {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+
+    .progress-card h3 {
+      color: #1a2b3c;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      height: 10px;
+      width: 100%;
+      background: #e0e7f0;
+      border-radius: 10px;
+      margin-top: 15px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #2e63a3;
+      border-radius: 10px;
+      width: 70%;
+      transition: width 0.5s ease;
+    }
+
+    .streaks-section {
+      background: linear-gradient(135deg, #d3e4f7, #f7faff);
+      border-radius: 15px;
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 60px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .streaks-section h2 {
+      color: #2e63a3;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .streaks-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .streak-card {
+      background: #fff;
+      border-radius: 15px;
+      width: 220px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+
+    .streak-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    }
+
+    .streak-card img {
+      width: 50px;
+      margin-bottom: 15px;
+    }
+
+    .streak-number {
+      font-size: 32px;
+      font-weight: 800;
+      color: #2e63a3;
+      margin-bottom: 5px;
+    }
+
+    .streak-label {
+      font-size: 15px;
+      color: #2b3f55;
+    }
+
+    .extra-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 80px;
+    }
+
+    .card-extra {
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      text-align: left;
+      transition: transform 0.3s ease;
+    }
+
+    .card-extra:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-extra h3 {
+      color: #2e63a3;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .card-extra ul {
+      list-style: none;
+      padding: 0;
+      color: #2b3f55;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .quote {
+      font-style: italic;
+      color: #1a2b3c;
+      margin-top: 15px;
+      border-left: 4px solid #2e63a3;
+      padding-left: 10px;
+    }
+
+    footer {
+      background-color: #1a2b3c;
+      color: #fff;
+      padding: 40px 20px 15px;
+      text-align: center;
+    }
+
+    footer p {
+      color: #d3e4f7;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        padding: 40px 25px;
+      }
+      .progress-grid, .extra-section, .streaks-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/2721/2721296.png" alt="Roadwise Logo">
+      <h2>Roadwise</h2>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#dashboard" class="active">Dashboard</a></li>
+        <li><a href="#roadmaps">Roadmaps</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="profile">
+      <img id="userAvatar" src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="User Avatar">
+      <span id="userName">User</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="dashboard" class="welcome">
+      <h1>Welcome back, <span id="welcomeName">User</span></h1>
+      <p>Keep your learning streak alive and track your progress below.</p>
+    </section>
+
+    <section id="roadmaps" class="progress-grid">
+      <div class="progress-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2809/2809445.png" alt="Web Dev">
+        <h3>Web Development</h3>
+        <p>Progress: 70%</p>
+        <div class="progress-bar"><div class="progress-fill" style="width: 70%;"></div></div>
+      </div>
+      <div class="progress-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2920/2920244.png" alt="Java">
+        <h3>Java Fundamentals</h3>
+        <p>Progress: 45%</p>
+        <div class="progress-bar"><div class="progress-fill" style="width: 45%;"></div></div>
+      </div>
+      <div class="progress-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/833/833314.png" alt="React">
+        <h3>ReactJS</h3>
+        <p>Progress: 20%</p>
+        <div class="progress-bar"><div class="progress-fill" style="width: 20%;"></div></div>
+      </div>
+    </section>
+
+    <section id="contact" class="streaks-section">
+      <h2>Your Learning Streak 🔥</h2>
+      <div class="streaks-grid">
+        <div class="streak-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Days Streak">
+          <div class="streak-number" id="daysStreak">0</div>
+          <div class="streak-label">Days in a Row</div>
+        </div>
+        <div class="streak-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/942/942748.png" alt="Hours">
+          <div class="streak-number" id="hoursLearned">0</div>
+          <div class="streak-label">Hours Learned</div>
+        </div>
+        <div class="streak-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/1995/1995616.png" alt="XP Points">
+          <div class="streak-number" id="xpPoints">0</div>
+          <div class="streak-label">XP Earned</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources" class="extra-section">
+      <div class="card-extra">
+        <h3>🏆 Achievements</h3>
+        <ul>
+          <li>Completed HTML Basics</li>
+          <li>Finished 3 JavaScript Challenges</li>
+          <li>Published your first mini-project</li>
+        </ul>
+      </div>
+
+      <div class="card-extra">
+        <h3>💡 Today's Tip</h3>
+        <p>Focus on consistency over intensity. Even 30 minutes daily builds mastery.</p>
+        <div class="quote">"Small progress each day leads to big results."</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Roadwise. Keep learning, keep growing!</p>
+  </footer>
+
+  <script>
+    // User data
+    const userName = localStorage.getItem("fullname") || "Alex";
+    const userAvatar = localStorage.getItem("avatar") || "https://cdn-icons-png.flaticon.com/512/1077/1077012.png";
+    document.getElementById("userName").textContent = userName;
+    document.getElementById("welcomeName").textContent = userName;
+    document.getElementById("userAvatar").src = userAvatar;
+
+    // Animated counters
+    const counters = [
+      { id: "daysStreak", value: 15 },
+      { id: "hoursLearned", value: 42 },
+      { id: "xpPoints", value: 1260 }
+    ];
+    counters.forEach(counter => {
+      let count = 0;
+      const element = document.getElementById(counter.id);
+      const increment = counter.value / 50;
+      const interval = setInterval(() => {
+        count += increment;
+        if (count >= counter.value) {
+          count = counter.value;
+          clearInterval(interval);
+        }
+        element.textContent = Math.floor(count);
+      }, 40);
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll("main section");
+    const navLinks = document.querySelectorAll("nav a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 80;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${current}`) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
